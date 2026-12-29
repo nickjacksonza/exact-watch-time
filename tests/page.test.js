@@ -1,11 +1,11 @@
 const { test, describe, before, after } = require('node:test'), assert = require('node:assert'), H = require('./harness.js');
 const S = "Seiko Automatic Diver's Watch 4R and 7S", C = 'Casio Operation Guide 5345';
-const near = (a, iso, ms = 700) => assert.ok(Math.abs(a - Date.parse(iso)) <= ms, new Date(a).toISOString() + ' vs ' + iso);
+const near = (a, iso, ms = 200) => assert.ok(Math.abs(a - Date.parse(iso)) <= ms, new Date(a).toISOString() + ' vs ' + iso);
 let b; before(async () => { b = await H.launch(); }); after(() => b.close());
 
 describe('the page', { concurrency: 4 }, () => {
 test('a second hand that stops: wait for 12, set, push in on the minute', async () => {
-  const p = await H.open(b, { time: '2026-12-30T10:00:20Z' }); await p.choose(C);
+  const p = await H.open(b, { time: '2026-12-30T10:00:20Z', frozen: true }); await p.choose(C);
   assert.equal(await p.text('say'), 'Where is the second hand?'); assert.equal(await p.isVisible('#nodate'), false);
   await p.click('#tap'); await p.clock.runFor(100); assert.equal(await p.text('say'), 'Ready to set'); // 20 s ahead of the clock's 12
   await p.click('#start'); near(await p.until(/^Turn the minute hand forward/, 100), '2026-12-30T10:01:20Z');
@@ -13,15 +13,15 @@ test('a second hand that stops: wait for 12, set, push in on the minute', async 
   near(await p.until(/^Your watch is set to 12:04/, 100), '2026-12-30T10:04:00Z'); assert.deepEqual(p.errors, []);
 });
 test('a second hand that keeps moving: push in as it passes 12, and say what is left over', async () => {
-  const p = await H.open(b, { time: '2026-12-30T10:00:50Z' }); await p.choose(S, '7S26, 7S36, 4R16');
+  const p = await H.open(b, { time: '2026-12-30T10:00:50Z', frozen: true }); await p.choose(S, '7S26, 7S36, 4R16');
   await p.click('#tap'); await p.clock.runFor(100); assert.match(await p.text('more'), /10 s ahead afterwards/);
   await p.click('#start'); await p.clock.runFor(100); assert.match(await p.text('say'), /Pull the crown out to the second click\. Turn the hands to 12:01, then forward to 12:04/);
   near(await p.until(/^Your watch is set to 12:04/, 100), '2026-12-30T10:03:50Z'); assert.match(await p.text('more'), /10 s ahead/); assert.deepEqual(p.errors, []);
 });
 test('a stopped watch starts when the clock reaches its second hand', async () => {
-  const p = await H.open(b, { time: '2026-12-30T10:00:00Z' }); await p.choose(S, '7S35, 4R15');
+  const p = await H.open(b, { time: '2026-12-30T10:00:00Z', frozen: true }); await p.choose(S, '7S35, 4R15');
   await p.check('#ran'); await p.clock.runFor(100); await p.click('#start'); await p.fill('#stop', '37');
-  near(await p.until(/^Your watch is set/, 100), '2026-12-30T10:03:37Z', 700);
+  near(await p.until(/^Your watch is set/, 100), '2026-12-30T10:03:37Z');
 });
 test('date advice follows the movement', async () => {
   const p = await H.open(b, { time: '2026-12-30T01:30:00Z' }); // 03:30 in Johannesburg

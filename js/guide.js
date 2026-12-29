@@ -66,7 +66,7 @@
 
   // The same manual gives the same key, even from a file saved again under another name.
   async function keyOf(text, bytes) {
-    const s = squash(text), use = s.length >= 300;
+    const s = squash(text.replace(/^\[page \d+\]$/gm, '')), use = s.length >= 300; // Less than that is a scan with stray text.
     const h = await crypto.subtle.digest('SHA-256', use ? new TextEncoder().encode(s) : bytes);
     return (use ? 't' : 'f') + [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
   }

@@ -35,3 +35,11 @@ test('the key ignores layout but not wording', async () => {
   assert.equal(await G.keyOf(a), await G.keyOf(a.replace(/ /g, '\n '))); assert.notEqual(await G.keyOf(a), await G.keyOf(a + 'x'));
   assert.match(await G.keyOf('', new Uint8Array([1])), /^f/);
 });
+test('page breaks do not change the key, and long scans are not mistaken for text', async () => {
+  const item = str => [{ str, hasEOL: true }], w = 'Pull the crown out. '.repeat(15);
+  const one = G.pageText(1, item(w + w)), two = G.pageText(1, item(w)) + G.pageText(2, item(w));
+  assert.equal(await G.keyOf(one), await G.keyOf(two));
+  const blank = Array.from({ length: 120 }, (_, i) => G.pageText(i + 1, [])).join('');
+  const a = await G.keyOf(blank, new Uint8Array([1])), b = await G.keyOf(blank, new Uint8Array([2]));
+  assert.match(a, /^f/); assert.notEqual(a, b);
+});
