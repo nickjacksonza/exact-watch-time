@@ -8,7 +8,7 @@ A page that reads a watch's manual, works out how that watch is set, and counts 
 
 1. **Identify it.** The page reads the PDF's text in the browser and makes a key from the words. Layout and file name don't matter, so the same words give the same key.
 2. **Look for it.** It checks `manuals/library.json`, then this browser, then the shared store. If the manual is there, Claude isn't asked.
-3. **Read it.** If it's new, Claude fills in a fixed list of facts for each movement: whether the second hand stops, which way to approach the time, when not to change the date, and so on. The list is in `PROMPT` in `js/guide.js`.
+3. **Read it.** If it's new, Claude fills in a fixed list of facts for each movement: whether the second hand stops, which way to approach the time, when not to change the date, which battery it takes, and so on. The list is in `PROMPT` in `js/guide.js`.
 4. **Check it.** Claude must quote the manual for the facts that matter most. The page looks for each quote in the PDF. If a quote isn't there, the page doesn't trust that fact and asks the person or shows a warning. This shows that the words exist. It doesn't prove that Claude understood them.
 5. **Adapt.** The page's own code turns the facts into steps, a countdown and a drawing. Claude never writes the timing.
 6. **Save it.** The facts and short quotes are saved for the next person. The PDF isn't.
@@ -19,6 +19,7 @@ A page that reads a watch's manual, works out how that watch is set, and counts 
 | It doesn't stop | Counts down to the second hand passing 12, and says how many seconds will be left over |
 | It doesn't stop, but the watch starts when swung | Also offers to start a stopped watch at the right moment |
 | It isn't clear | Asks the person to look at their watch |
+| A battery number | Shows it, but only if the number is in the PDF. Watches without a battery say how to start them |
 | Several movements | Asks which one, unless the file name makes it clear |
 
 ## Where it runs

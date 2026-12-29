@@ -24,6 +24,10 @@
     "dateTurn": null,
     "dayTurn": null,
     "start": "battery",
+    "battery": {
+     "type": "SR920SW",
+     "life": "about 2 years, with 60 minutes of stopwatch use a day"
+    },
     "reserveHours": null,
     "chrono": true,
     "accuracy": "±20 seconds a month on average",
@@ -49,6 +53,10 @@
      "avoid": {
       "page": 1,
       "text": "Avoid changing the day indicator setting between the hours of 9 p.m. and 1 a.m."
+     },
+     "battery": {
+      "page": 1,
+      "text": "One silver oxide battery (Type: SR920SW)"
      }
     }
    }

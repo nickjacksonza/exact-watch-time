@@ -43,3 +43,9 @@ test('page breaks do not change the key, and long scans are not mistaken for tex
   const a = await G.keyOf(blank, new Uint8Array([1])), b = await G.keyOf(blank, new Uint8Array([2]));
   assert.match(a, /^f/); assert.notEqual(a, b);
 });
+test('a battery number is shown only when the manual prints it', () => {
+  const mk = (type, text) => G.verify(G.normalise({ name: 'X', variants: [{ kind: 'crown', start: 'battery', battery: { type }, proof: { battery: { page: 1, text } } }] }), 'Battery: One silver oxide battery (Type: SR920SW)').variants[0];
+  assert.equal(mk('SR920SW', 'silver oxide battery (Type: SR920SW)').battery.type, 'SR920SW');
+  for (const v of [mk('SR927SW', 'silver oxide battery (Type: SR920SW)'), mk('SR927SW', 'battery (Type: SR927SW)')]) { assert.equal(v.battery, null); assert.deepEqual(v.doubts, ['battery']); assert.match(G.batteryText(v), /couldn't find/); }
+  assert.match(G.batteryText(get('5345')), /SR920SW.*2 years/); assert.match(G.batteryText(get('7S26')), /no battery.*swing/); assert.match(G.batteryText(get('4R36')), /no battery.*wind/);
+});

@@ -6,7 +6,7 @@ let b; before(async () => { b = await H.launch(); }); after(() => b.close());
 describe('the page', { concurrency: 4 }, () => {
 test('a second hand that stops: wait for 12, set, push in on the minute', async () => {
   const p = await H.open(b, { time: '2026-12-30T10:00:20Z', frozen: true }); await p.choose(C);
-  assert.equal(await p.text('say'), 'Where is the second hand?'); assert.equal(await p.isVisible('#nodate'), false);
+  assert.equal(await p.text('say'), 'Where is the second hand?'); assert.equal(await p.isVisible('#nodate'), false); assert.match(await p.text('battery'), /SR920SW/);
   await p.click('#tap'); await p.clock.runFor(100); assert.equal(await p.text('say'), 'Ready to set'); // 20 s ahead of the clock's 12
   await p.click('#start'); near(await p.until(/^Turn the minute hand forward/, 100), '2026-12-30T10:01:20Z');
   assert.match(await p.text('say'), /12:09, then back to 12:04/);
