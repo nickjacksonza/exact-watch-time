@@ -1,0 +1,252 @@
+[
+ {
+  "key": "t418c7110287c966bc2f708f8e499839c",
+  "name": "Casio Operation Guide 5345",
+  "source": "library",
+  "read": "2026-12-29",
+  "variants": [
+   {
+    "names": [
+     "5345"
+    ],
+    "kind": "crown",
+    "timePos": "Click 2",
+    "datePos": "Click 1",
+    "stops": "yes",
+    "approach": "past-then-back",
+    "approachMin": 5,
+    "avoid": [
+     21,
+     1
+    ],
+    "calendar": "date",
+    "dateHow": "direct",
+    "dateTurn": null,
+    "dayTurn": null,
+    "start": "battery",
+    "reserveHours": null,
+    "chrono": true,
+    "accuracy": "±20 seconds a month on average",
+    "before": [
+     "If your crown screws in, turn it towards you until it comes free. The manual says some 100 m and 200 m models have this type.",
+     "If the stopwatch is running, press A to stop it. Then press B to reset it."
+    ],
+    "care": [
+     "Don't press A or B while the crown is out. At Click 2 they move the stopwatch hands.",
+     "The watch isn't water resistant while a screw-in crown is loose. Screw it fully in when you finish.",
+     "Pull the crown gently.",
+     "Correct the date after months with fewer than 31 days."
+    ],
+    "proof": {
+     "stops": {
+      "page": 1,
+      "text": "Timekeeping stops while the crown is pulled out."
+     },
+     "approach": {
+      "page": 1,
+      "text": "When changing the time, move the minute hand four or five minutes past your final setting, and then back it up to the setting you want."
+     },
+     "avoid": {
+      "page": 1,
+      "text": "Avoid changing the day indicator setting between the hours of 9 p.m. and 1 a.m."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "key": "t9fe4fb4da8420470b70405989b65769f",
+  "name": "Seiko Automatic Diver's Watch 4R and 7S",
+  "source": "library",
+  "read": "2026-12-29",
+  "variants": [
+   {
+    "names": [
+     "7S26",
+     "7S36",
+     "4R16"
+    ],
+    "kind": "crown",
+    "timePos": "the second click",
+    "datePos": "the first click",
+    "approach": "before-then-forward",
+    "approachMin": 3,
+    "dateHow": "previous-day",
+    "reserveHours": null,
+    "chrono": false,
+    "accuracy": null,
+    "before": [
+     "Unlock the crown by turning it counterclockwise."
+    ],
+    "care": [
+     "When you finish, turn the crown clockwise while pressing it, to lock it.",
+     "Don't work the crown when the watch is wet.",
+     "Turn the hands past 12 to check morning or afternoon. If the date changes, it is now set for the morning.",
+     "Correct the date on the first day after a month with fewer than 31 days."
+    ],
+    "stops": "no",
+    "avoid": [
+     21,
+     4
+    ],
+    "calendar": "day-date",
+    "dateTurn": "clockwise",
+    "dayTurn": "counterclockwise",
+    "start": "swing",
+    "proof": {
+     "stops": {
+      "page": 5,
+      "text": "SECOND HAND HALT MECHANISM (4R35/4R36)"
+     },
+     "approach": {
+      "page": 8,
+      "text": "first set them to a time a few minutes earlier than the correct time, and then advance them to the exact time"
+     },
+     "avoid": {
+      "page": 6,
+      "text": "Do not change the day or the date between 9:00 p.m. and 4:00 a.m."
+     }
+    }
+   },
+   {
+    "names": [
+     "7S35",
+     "4R15"
+    ],
+    "kind": "crown",
+    "timePos": "the second click",
+    "datePos": "the first click",
+    "approach": "before-then-forward",
+    "approachMin": 3,
+    "dateHow": "previous-day",
+    "reserveHours": null,
+    "chrono": false,
+    "accuracy": null,
+    "before": [
+     "Unlock the crown by turning it counterclockwise."
+    ],
+    "care": [
+     "When you finish, turn the crown clockwise while pressing it, to lock it.",
+     "Don't work the crown when the watch is wet.",
+     "Turn the hands past 12 to check morning or afternoon. If the date changes, it is now set for the morning.",
+     "Correct the date on the first day after a month with fewer than 31 days."
+    ],
+    "stops": "no",
+    "avoid": [
+     21,
+     1
+    ],
+    "calendar": "date",
+    "dateTurn": "clockwise",
+    "dayTurn": null,
+    "start": "swing",
+    "proof": {
+     "stops": {
+      "page": 5,
+      "text": "SECOND HAND HALT MECHANISM (4R35/4R36)"
+     },
+     "approach": {
+      "page": 8,
+      "text": "first set them to a time a few minutes earlier than the correct time, and then advance them to the exact time"
+     },
+     "avoid": {
+      "page": 6,
+      "text": "Do not change the date between 9:00 p.m. and 1:00 a.m."
+     }
+    }
+   },
+   {
+    "names": [
+     "4R36"
+    ],
+    "kind": "crown",
+    "timePos": "the second click",
+    "datePos": "the first click",
+    "approach": "before-then-forward",
+    "approachMin": 3,
+    "dateHow": "previous-day",
+    "reserveHours": 41,
+    "chrono": false,
+    "accuracy": null,
+    "before": [
+     "Unlock the crown by turning it counterclockwise."
+    ],
+    "care": [
+     "When you finish, turn the crown clockwise while pressing it, to lock it.",
+     "Don't work the crown when the watch is wet.",
+     "Turn the hands past 12 to check morning or afternoon. If the date changes, it is now set for the morning.",
+     "Correct the date on the first day after a month with fewer than 31 days."
+    ],
+    "stops": "yes",
+    "avoid": [
+     21,
+     4
+    ],
+    "calendar": "day-date",
+    "dateTurn": "counterclockwise",
+    "dayTurn": "clockwise",
+    "start": "wind",
+    "proof": {
+     "stops": {
+      "page": 7,
+      "text": "The second hand stops on the spot"
+     },
+     "approach": {
+      "page": 8,
+      "text": "first set them to a time a few minutes earlier than the correct time, and then advance them to the exact time"
+     },
+     "avoid": {
+      "page": 7,
+      "text": "Do not change the day or the date between 9:00 p.m. and 4:00 a.m."
+     }
+    }
+   },
+   {
+    "names": [
+     "4R35"
+    ],
+    "kind": "crown",
+    "timePos": "the second click",
+    "datePos": "the first click",
+    "approach": "before-then-forward",
+    "approachMin": 3,
+    "dateHow": "previous-day",
+    "reserveHours": 41,
+    "chrono": false,
+    "accuracy": null,
+    "before": [
+     "Unlock the crown by turning it counterclockwise."
+    ],
+    "care": [
+     "When you finish, turn the crown clockwise while pressing it, to lock it.",
+     "Don't work the crown when the watch is wet.",
+     "Turn the hands past 12 to check morning or afternoon. If the date changes, it is now set for the morning.",
+     "Correct the date on the first day after a month with fewer than 31 days."
+    ],
+    "stops": "yes",
+    "avoid": [
+     21,
+     1
+    ],
+    "calendar": "date",
+    "dateTurn": "counterclockwise",
+    "dayTurn": null,
+    "start": "wind",
+    "proof": {
+     "stops": {
+      "page": 7,
+      "text": "The second hand stops on the spot"
+     },
+     "approach": {
+      "page": 8,
+      "text": "first set them to a time a few minutes earlier than the correct time, and then advance them to the exact time"
+     },
+     "avoid": {
+      "page": 7,
+      "text": "Do not change the date between 9:00 p.m. and 1:00 a.m."
+     }
+    }
+   }
+  ]
+ }
+]
