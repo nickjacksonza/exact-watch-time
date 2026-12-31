@@ -1,0 +1,6 @@
+{
+  "name": "exact-watch-time",
+  "private": true,
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "pdfjs-dist": "3.11.174", "playwright": "^1.40.0" }
+}

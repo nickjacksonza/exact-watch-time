@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch time setter</title>
+<meta name="claude:search" content="A tool for setting an analogue watch to the exact time. Choose a watch manual or add its PDF, and the page adapts its steps, drawing and warnings to that movement. It counts down with beeps to when to pull the crown and push it in, and can read how fast or slow a watch is from a photo. Silver dial on black. Also called a watch sync or hacking timer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<header class="band" id="top"><div class="in">
+<svg id="dial" viewBox="-110 -110 220 220" role="img" aria-label="Drawing of where your watch hands are or should be"></svg>
+<div><h1>Set your watch</h1>
+<p id="nodate" role="status" hidden></p>
+<p id="say" aria-live="polite"></p><div id="count" role="timer" hidden></div>
+<p id="more"></p>
+<div id="choose">
+<label class="f">Watch manual<select id="manual"></select></label>
+<label class="f" id="varbox" hidden>Movement or model number<select id="variant"></select></label>
+<div class="row"><label class="file"><input type="file" id="pdf" accept="application/pdf">Add a manual (PDF)</label><button id="again2" hidden>Read this manual again</button></div>
+<p class="msg" id="mmsg" role="status"></p></div>
+<div class="row" id="stopask" hidden><button id="stopyes">It stops</button><button id="stopno">It keeps moving</button></div>
+<label class="tick" id="ranbox" hidden><input type="checkbox" id="ran">My watch has stopped, or I'll let it stop</label>
+<label class="tick" id="setdatebox" hidden><input type="checkbox" id="setdate">I'm setting the date too</label>
+<div class="row"><button id="tap" hidden>My second hand is at 12 now</button></div>
+<div id="pick" hidden><p>Set it to</p><div class="row" id="chips"></div>
+<label class="f">Or another time in the next 30 minutes<input type="time" id="other"></label></div>
+<label class="f" id="stopbox" hidden>Second the second hand stopped on (0 if it is at 12)<input type="number" id="stop" min="0" max="59" value="0" inputmode="numeric"></label>
+<p class="msg" id="warn" role="status"></p>
+<div class="row"><button class="go" id="start" hidden>Start with sound</button><button id="miss" hidden>I missed it</button><button id="minute" hidden>Give me another minute</button><button id="again" hidden>Start over</button></div>
+</div></div></header>
+
+<section class="band soft" id="msec" hidden><div class="in"><div><h2>How this watch is set</h2><p id="mname"></p><p class="small" id="msrc"></p>
+<h3>Before you start</h3><ul id="before"></ul>
+<h3>To set the time</h3><ol id="steps"></ol>
+<h3>Battery</h3><p id="battery"></p></div>
+<div><h3>Take care</h3><ul id="care"></ul>
+<div id="proofbox"><h3>In the manual's words</h3><div id="proof"></div></div></div></div></section>
+
+<section class="band" id="dsec" hidden><div class="in"><div><h2>The date</h2><div class="big" id="dnow"></div></div>
+<div><p id="dtext"></p><ol id="dsteps"></ol><p id="dnoon"></p></div></div></section>
+
+<section class="band"><div class="in"><div>
+<h2>How fast or slow it is</h2><div class="big" id="diff"></div><p id="facts"></p>
+<div class="row"><label class="file"><input type="file" id="photo" accept="image/*">Add a photo of your watch</label></div>
+<p class="msg" id="pmsg" role="status"></p>
+<div id="photoonly" hidden><div class="row"><button id="ask" hidden>Ask Claude to read it</button><button id="redo">Place the points again</button></div>
+<p id="guide" class="small"></p>
+<h3>Correct the reading</h3>
+<div class="row"><label class="f">Hour<input id="rh" type="number" min="0" max="23"></label><label class="f">Minute<input id="rm" type="number" min="0" max="59"></label><label class="f">Second<input id="rs" type="number" min="0" max="59"></label><label class="f">Date shown<input id="rd" type="number" min="1" max="31"></label></div>
+<label class="f">Photo taken at<input id="taken" type="datetime-local" step="1"></label>
+<p class="small" id="amb"></p></div></div>
+<div><div id="picbox" hidden><svg id="pic" role="group" aria-label="Watch photo with movable points"></svg>
+<label class="f">Zoom<input type="range" id="zoom" min="1" max="8" step=".1" value="1"></label></div>
+<h3>This device's clock</h3>
+<p>The countdown follows it. Compare it with <a href="https://time.is">time.is</a> and enter any difference here. Take the photo and use this page on the same phone, so both use one clock.</p>
+<label class="f">Seconds this device is behind (use a minus if it's ahead)<input id="adj" type="number" step="0.1" value="0"></label>
+<p id="acc"></p></div></div></section>
+
+<section class="band soft"><div class="in"><div><h2>What happens to your files</h2></div><div>
+<p>Your photo stays in this browser unless you ask Claude to read it. When you add a manual we haven't seen, its text goes to Claude. We keep the setting steps and a few short quotes, so the next person with that manual doesn't have to wait. We don't keep the PDF.</p></div></div></section>
+<script src="js/guide.js"></script><script src="js/app.js"></script></body></html>
